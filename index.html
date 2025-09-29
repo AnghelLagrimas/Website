@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Platform Security — Home & Lessons 1-4</title>
+  <style>
+    :root{ --bg:#0f1724; --card:#0b1220; --accent:#1ef2a6; --muted:#9aa7b4; --glass: rgba(255,255,255,0.02);} 
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:linear-gradient(180deg,#071029 0%, #081226 100%); color:#e6eef6; line-height:1.6}
+    .wrap{max-width:1100px;margin:18px auto;padding:16px}
+    header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .logo{display:flex;flex-direction:column}
+    .logo h1{margin:0;font-size:20px}
+    .logo p{margin:0;color:var(--muted);font-size:13px}
+
+    .topnav{margin-left:auto;display:flex;gap:8px}
+    .topnav a, .topnav button{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;background:transparent;border:none;font:inherit;cursor:pointer}
+    .topnav a:hover, .topnav button:hover{background:var(--glass);color:var(--accent)}
+
+    .container{display:grid;grid-template-columns:260px 1fr;gap:20px}
+    aside{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    aside h3{margin-top:0;color:var(--accent)}
+    aside ul{list-style:none;padding:0;margin:8px 0}
+    aside li{margin:6px 0}
+    aside a{color:var(--muted);text-decoration:none}
+
+    main{padding:20px;background:linear-gradient(180deg,#061226 0%, #07182a 100%);border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    main h2{margin-top:0;color:#bfe3d0}
+    h3{color:#d6efe2}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0}
+    .card{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    ul.check{padding-left:18px}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    .menu {position:relative}
+    .menu-toggle {display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:none;padding:10px 6px;color:var(--muted);font-size:16px;border-radius:6px;cursor:pointer}
+    .menu-toggle:hover{background:var(--glass);color:var(--accent)}
+    .chev{transition:transform .2s ease;opacity:.9}
+    .submenu{max-height:0;overflow:hidden;transition:max-height .28s ease, opacity .2s ease;padding-left:8px}
+    .submenu.open{max-height:240px;opacity:1;margin-top:6px}
+    .submenu a{display:block;padding:8px 6px;border-radius:6px;color:var(--muted);text-decoration:none}
+    .submenu a:hover{color:var(--accent);background:rgba(255,255,255,0.01)}
+
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr}
+      aside{order:0}
+      .topnav{display:none}
+      header{align-items:center}
+    }
+
+    a:focus, button:focus{outline:2px solid rgba(30,242,166,0.22);outline-offset:2px}
+
+    .example-box{background:rgba(255,255,255,0.04);padding:12px;border-left:4px solid var(--accent);border-radius:8px;margin:12px 0}
+    .summary{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;margin-top:12px;font-style:italic;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <h1>Platform Security</h1>
+        <p>Home & Lessons</p>
+      </div>
+
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <div class="menu" id="lessonsMenu">
+          <button class="menu-toggle" id="lessonsToggle" aria-expanded="false" aria-controls="lessonsSubmenu">
+            Lessons <span class="chev" id="chev">▾</span>
+          </button>
+          <div class="submenu" id="lessonsSubmenu" role="menu" aria-labelledby="lessonsToggle">
+            <a href="#lesson1" role="menuitem">Lesson 1</a>
+            <a href="#lesson2" role="menuitem">Lesson 2</a>
+            <a href="#lesson3" role="menuitem">Lesson 3</a>
+            <a href="#lesson4" role="menuitem">Lesson 4</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="container">
+      <aside>
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li>
+            <div class="menu">
+              <button class="menu-toggle" id="sideLessonsToggle" aria-expanded="false" aria-controls="sideLessonsSubmenu">
+                Lessons <span class="chev" id="sideChev">▾</span>
+              </button>
+              <div class="submenu" id="sideLessonsSubmenu">
+                <a href="#lesson1">1. Introduction to Platform Security</a>
+                <a href="#lesson2">2. Human Factor (Security Awareness)</a>
+                <a href="#lesson3">3. Virtualization Security</a>
+                <a href="#lesson4">4. Platform Architecture</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </aside>
+
+      <main>
+        <section id="home">
+          <h2>Home <a class="anchor-link" href="#home"></a></h2>
+          <p>Welcome to the <strong>Platform Security</strong> learning page. Use the navigation to explore Lessons 1 through 4. Each lesson introduces key concepts, risks, and best practices for building secure platforms.</p>
+        </section>
+
+        <!-- Expanded Lesson 1 -->
+        <section id="lesson1">
+          <h2>Lesson 1 — Introduction to Platform Security <a class="anchor-link" href="#lesson1"></a></h2>
+          <p><strong>Platform Security</strong> refers to the set of strategies, tools, and policies used to protect the hardware, operating system, and software environments from cyber threats and unauthorized access.</p>
+
+          <h3>What is Platform Security?</h3>
+          <ul>
+            <li>Platform Security refers to the set of strategies, tools, and policies used to protect the hardware, operating system, and software environments from cyber threats and unauthorized access.</li>
+            <li><strong>Scope:</strong>
+              <ul>
+                <li>Covers physical devices, virtualization layers, OS, applications, and APIs</li>
+                <li>Applies to mobile, cloud, desktop, IoT, and enterprise systems</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>Importance of Platform Security</h3>
+          <p>Platforms are the foundation for applications and services. A breach at the platform level can compromise everything built on it.</p>
+          <ul>
+            <li>Protects sensitive data from theft or loss</li>
+            <li>Prevents downtime that affects productivity</li>
+            <li>Ensures compliance with security regulations (e.g., GDPR, HIPAA)</li>
+            <li>Maintains user trust in the system or service</li>
+          </ul>
+
+          <h3>Common Threats to Platforms</h3>
+          <ul>
+            <li>Malware – Viruses, ransomware, spyware targeting system files</li>
+            <li>Privilege Escalation – Attackers gaining admin-level access</li>
+            <li>Zero-Day Exploits – Attacks exploiting unpatched vulnerabilities</li>
+            <li>Rootkits – Malicious code hidden deep in the OS</li>
+            <li>Firmware Attacks – Compromising the BIOS/UEFI or device drivers</li>
+            <li>Insider Threats – Employees misusing access rights</li>
+          </ul>
+
+          <h3>Layers of Platform Security</h3>
+          <ul>
+            <li>Physical Security: Protecting hardware from theft or tampering</li>
+            <li>Firmware & Boot Security: Secure boot, BIOS/UEFI passwords</li>
+            <li>Operating System Security: Patch management, user privilege control</li>
+            <li>Application Security: Sandboxing, code signing, app permissions</li>
+            <li>Network Security: Firewalls, VPNs, intrusion detection/prevention</li>
+            <li>Data Security: Encryption at rest and in transit</li>
+          </ul>
+
+          <h3>The CIA Triad</h3>
+          <div class="card">
+            <h4>Confidentiality</h4>
+            <p>Security professionals regulate access—protect the data that needs protection while permitting access to authorized individuals.</p>
+            <ul>
+              <li>Personally Identifiable Information (PII) — any data that could be used to identify an individual.</li>
+              <li>Protected Health Information (PHI) — information regarding one’s health status.</li>
+              <li>Classified or sensitive information — trade secrets, research, business plans, and intellectual property.</li>
+            </ul>
+
+            <h4>Integrity</h4>
+            <p>Integrity measures the degree to which something is whole, internally consistent and correct.</p>
+            <ul>
+              <li>Data integrity — data not altered in an unauthorized manner (in storage, processing, or transit).</li>
+              <li>System integrity — system performs intended functions without unauthorized manipulation.</li>
+            </ul>
+
+            <h4>Availability</h4>
+            <p>Timely and reliable access to information and services for authorized users.</p>
+          </div>
+
+          <h3>Authentication</h3>
+          <p>The process of verifying a user’s identity.</p>
+          <ul>
+            <li>Something you know: Passwords or passphrases</li>
+            <li>Something you have: Tokens, memory cards, smart cards</li>
+            <li>Something you are: Biometrics</li>
+          </ul>
+          <p><strong>Types of Authentication:</strong></p>
+          <ul>
+            <li>Single-Factor Authentication (SFA)</li>
+            <li>Multi-Factor Authentication (MFA)</li>
+          </ul>
+
+          <h3>Non-repudiation</h3>
+          <p>Protection against an individual falsely denying having performed a particular action (often supported by logs, digital signatures, and audit trails).</p>
+
+          <h3>Privacy</h3>
+          <p>The right of an individual to control the distribution of information about themselves.</p>
+          <p>Example laws: General Data Protection Regulation (GDPR) — applies to organizations doing business in the EU or processing data of EU residents.</p>
+
+          <h3>Risk Management Process</h3>
+          <p>Understand the process used to identify, assess, and treat risks to information and systems.</p>
+
+          <h4>Information Security Risk</h4>
+          <p>Potential adverse impacts from unauthorized access, use, disclosure, disruption, modification, or destruction of information and systems.</p>
+
+          <h4>Risk Management Terminology</h4>
+          <ul>
+            <li><strong>Asset:</strong> Something of value that needs protection (tangible or intangible).</li>
+            <li><strong>Vulnerability:</strong> A gap or weakness in protection efforts.</li>
+            <li><strong>Threat:</strong> Something or someone that aims to exploit a vulnerability.</li>
+          </ul>
+
+          <div class="example-box">
+            <strong>Example:</strong> Tourists in crowded spots are targets for pickpockets. The pickpocket is a threat actor, and their approach is the threat vector. This illustrates how threats apply to people in a location and how vectors are used to exploit vulnerabilities.
+          </div>
+
+          <h4>Threat Actors</h4>
+          <ul>
+            <li>Insiders (deliberate or accidental)</li>
+            <li>Outside individuals or informal groups (opportunistic attackers)</li>
+            <li>Formal non-political entities (competitors, cybercriminals)</li>
+            <li>Formal political entities (terrorists, nation-states, hacktivists)</li>
+            <li>Intelligence or information gatherers</li>
+            <li>Technology-driven actors (bots, AI)</li>
+          </ul>
+
+          <h4>Vulnerabilities</h4>
+          <p>An inherent weakness or flaw in a system that, if exploited, could cause a risk event.</p>
+
+          <h4>Risk Assessment</h4>
+          <p>Process of identifying, estimating, and prioritizing risks to an organization’s operations, assets, individuals, and reputation.</p>
+
+          <h4>Risk Treatment</h4>
+          <p>Decisions about actions to take regarding identified risks. Options depend on management attitude toward risk and cost/availability of mitigation.</p>
+          <ul>
+            <li>Avoidance — eliminate the risk entirely.</li>
+            <li>Acceptance — take no action to reduce the likelihood of occurrence.</li>
+            <li>Mitigation — take actions to prevent or reduce likelihood/impact (most common).</li>
+            <li>Transference — pass the risk to another party (e.g., insurance).</li>
+          </ul>
+
+        </section>
+
+        <!-- Lesson 2 -->
+        <section id="lesson2">
+          <h2>Lesson 2 — Human Factor (Security Awareness) <a class="anchor-link" href="#lesson2"></a></h2>
+          <p><strong>The Human Factor in Cybersecurity</strong> highlights how people can be the weakest link in an organization’s defense. Security awareness is critical because even the best technology cannot prevent every attack.</p>
+
+          <h3>Notable Cyber Attacks in the Philippines</h3>
+          <ul>
+            <li><strong>PhilHealth Medusa Ransomware (2023):</strong> Sensitive health member data was compromised, leading to identity theft risks.</li>
+            <li><strong>BDO “Mark Nagoyo” Incident:</strong> Large-scale bank fraud exploiting account weaknesses.</li>
+            <li><strong>Comelec Data Breach (“Comeleak”):</strong> Over 55 million voter records exposed.</li>
+          </ul>
+
+          <h3>Possible Impacts to Members</h3>
+          <ul>
+            <li>Identity theft and financial fraud</li>
+            <li>Phishing and social engineering attacks</li>
+            <li>Reputation and privacy damage</li>
+            <li>Delays in processing benefits and services</li>
+          </ul>
+
+          <h3>Key Question</h3>
+          <p><em>“What is the most vulnerable aspect of an organization?”</em></p>
+          <p><strong>Answer:</strong> Humans — the weakest link in cybersecurity.</p>
+
+          <h3>Awareness Message</h3>
+          <p>Everyone is responsible for cybersecurity, not just IT staff. This includes employees, family members, and business partners who interact with the system.</p>
+
+          <h3>Common Excuse</h3>
+          <p><em>“But an attacker wouldn’t be interested in me…”</em></p>
+          <p>Reality: Attackers often exploit ordinary users to gain access to larger systems or to harvest data for profit. Every person is a potential target.</p>
+        </section>
+
+        <!-- Lesson 3 -->
+        <section id="lesson3">
+          <h2>Lesson 3 — Virtualization Security <a class="anchor-link" href="#lesson3"></a></h2>
+          <p><strong>Virtualization Security</strong> is the practice of securing virtualized environments, including hypervisors, virtual machines (VMs), and the management layers that control them. While virtualization provides efficiency and flexibility, it also introduces unique risks.</p>
+
+          <h3>What is Virtualization?</h3>
+          <ul>
+            <li>Virtualization is the creation of a virtual version of something — such as an operating system, server, storage device, or network resource.</li>
+            <li>A hypervisor (Virtual Machine Monitor) allows multiple operating systems to share a single hardware host.</li>
+            <li>Types of hypervisors:
+              <ul>
+                <li><strong>Type 1 (Bare-metal):</strong> Runs directly on hardware (e.g., VMware ESXi, Microsoft Hyper-V).</li>
+                <li><strong>Type 2 (Hosted):</strong> Runs on top of a host OS (e.g., VirtualBox, VMware Workstation).</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>Benefits of Virtualization</h3>
+          <ul>
+            <li>Efficient use of hardware resources</li>
+            <li>Isolation between virtual machines</li>
+            <li>Scalability and flexibility</li>
+            <li>Cost savings on infrastructure</li>
+          </ul>
+
+          <h3>Security Risks in Virtualization</h3>
+          <ul>
+            <li><strong>Hyperjacking:</strong> Attackers compromise the hypervisor to control all VMs.</li>
+            <li><strong>VM Escape:</strong> Malicious code escapes from one VM to the host or other VMs.</li>
+            <li><strong>VM Sprawl:</strong> Too many unmanaged VMs create security blind spots.</li>
+            <li><strong>Resource Contention:</strong> Overloaded hosts may reduce security monitoring effectiveness.</li>
+            <li><strong>Misconfiguration:</strong> Weak isolation or default settings expose vulnerabilities.</li>
+          </ul>
+
+          <h3>Best Practices</h3>
+          <ul>
+            <li>Keep hypervisors and guest OS patched and updated.</li>
+            <li>Restrict administrative access using least privilege and MFA.</li>
+            <li>Segment management networks from production networks.</li>
+            <li>Encrypt VM images, snapshots, and backups.</li>
+            <li>Monitor inter-VM traffic and use intrusion detection systems.</li>
+            <li>Regularly audit and decommission unused VMs to prevent sprawl.</li>
+          </ul>
+
+          <div class="summary">
+            <strong>Summary:</strong> Virtualization improves efficiency and flexibility but creates new attack surfaces. Securing hypervisors, managing VMs properly, and applying strong access controls are essential for safe virtualization deployments.
+          </div>
+        </section>
+
+        <!-- Lesson 4 -->
+        <section id="lesson4">
+          <h2>Lesson 4 — Platform Architecture <a class="anchor-link" href="#lesson4"></a></h2>
+          <p><strong>Platform Architecture</strong> is the layered design of computing systems that provides structure, security, and functionality. Understanding these layers helps identify vulnerabilities and strengthen defenses.</p>
+
+          <h3>Layers of Computing Platforms</h3>
+          <ul>
+            <li><strong>Hardware Layer:</strong> Physical components such as CPU, memory, storage, and network interfaces.</li>
+            <li><strong>Firmware Layer:</strong> BIOS/UEFI that initializes hardware and boots the OS.</li>
+            <li><strong>Operating System Layer:</strong> Manages hardware resources and provides services to applications.</li>
+            <li><strong>Application Layer:</strong> End-user programs and services built on the OS.</li>
+          </ul>
+
+          <h3>Trusted Platform Module (TPM)</h3>
+          <ul>
+            <li>A hardware-based security chip used for cryptographic operations.</li>
+            <li>Stores keys, passwords, and digital certificates securely.</li>
+            <li>Provides measured boot and attestation to ensure platform integrity.</li>
+          </ul>
+
+          <h3>UEFI and Secure Boot</h3>
+          <ul>
+            <li><strong>UEFI (Unified Extensible Firmware Interface):</strong> Modern replacement for BIOS, supports larger drives and secure boot.</li>
+            <li><strong>Secure Boot:</strong> Ensures only trusted, signed bootloaders and OS kernels are executed.</li>
+          </ul>
+
+          <h3>Chain of Trust</h3>
+          <p>A security model where each layer verifies the integrity of the next before handing over control. For example: Firmware → Bootloader → OS → Applications.</p>
+
+          <h3>Platform Attack Surfaces</h3>
+          <ul>
+            <li>Firmware vulnerabilities exploited by malware (e.g., rootkits)</li>
+            <li>Unpatched operating systems</li>
+            <li>Weak application security practices</li>
+            <li>Unsecured hardware interfaces (e.g., USB, Thunderbolt)</li>
+          </ul>
+
+          <h3>Best Practices for Platform Architecture Security</h3>
+          <ul>
+            <li>Enable and configure Secure Boot with trusted certificates.</li>
+            <li>Use TPM for encryption and system integrity checks.</li>
+            <li>Keep firmware and OS updated with patches.</li>
+            <li>Apply the principle of least privilege across all layers.</li>
+            <li>Harden applications with code signing and sandboxing.</li>
+          </ul>
+
+          <div class="summary">
+            <strong>Summary:</strong> Platform architecture defines the layers of a secure computing environment. By protecting each layer—hardware, firmware, OS, and applications—with mechanisms like TPM and Secure Boot, organizations can establish a strong chain of trust against attacks.
+          </div>
+        </section>
+
+        <footer>
+          <p>Platform Security — Educational content </p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function makeToggle(buttonId, submenuId, chevId) {
+      const btn = document.getElementById(buttonId);
+      const menu = document.getElementById(submenuId);
+      const chev = chevId ? document.getElementById(chevId) : null;
+      if (!btn || !menu) return;
+
+      btn.addEventListener('click', (e) => {
+        const isOpen = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (chev) chev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+          if (menu.classList.contains('open')) {
+            menu.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            if (chev) chev.style.transform = 'rotate(0deg)';
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (menu.classList.contains('open')) {
+            menu.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            if (chev) chev.style.transform = 'rotate(0deg)';
+            btn.focus();
+          }
+        }
+      });
+    }
+
+    makeToggle('lessonsToggle', 'lessonsSubmenu', 'chev');
+    makeToggle('sideLessonsToggle', 'sideLessonsSubmenu', 'sideChev');
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          document.getElementById('lessonsSubmenu')?.classList.remove('open');
+          document.getElementById('sideLessonsSubmenu')?.classList.remove('open');
+          document.getElementById('lessonsToggle')?.setAttribute('aria-expanded','false');
+          document.getElementById('sideLessonsToggle')?.setAttribute('aria-expanded','false');
+          document.getElementById('chev').style.transform='rotate(0deg)';
+          document.getElementById('sideChev').style.transform='rotate(0deg)';
+        }
+      })
+    })
+  </script>
+</body>
+</html>
